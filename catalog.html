@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог букетов — Kyn Flowers</title>
+<meta name="description" content="Каталог цветочного салона Kyn Flowers: шесть готовых букетов с фото, составом и ценами. Розы, хризантемы, лизиантус, эвкалипт.">
+<meta name="theme-color" content="#1A3C34">
+<meta property="og:title" content="Каталог букетов — Kyn Flowers">
+<meta property="og:description" content="Каталог цветочного салона Kyn Flowers: шесть готовых букетов с фото, составом и ценами. Розы, хризантемы, лизиантус, эвкалипт.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337"></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html" aria-current="page">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap page">
+  <div class="back-row"><a class="back" href="index.html">На главную</a></div>
+  <header class="page-head">
+    <h1>Каталог</h1>
+    <p class="page-sub"><span id="catalog-count">6 букетов</span>. Цены указаны за готовый букет. Состав описан по фотографиям салона.</p>
+  </header>
+  <div class="sortbar">
+    <label for="sort">Порядок</label>
+    <select id="sort">
+      <option value="">Как в витрине</option>
+      <option value="cheap">Сначала дешевле</option>
+      <option value="dear">Сначала дороже</option>
+    </select>
+  </div>
+  <div class="grid" id="catalog-list"><noscript><p>Для показа каталога нужен включённый JavaScript.</p></noscript></div>
+</main>
+<footer class="foot" id="contacts">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="logo logo-foot"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337" loading="lazy"></p>
+      <p>Цветочный салон. Готовые букеты и оформление мероприятий.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+    </nav>
+    <div class="foot-contacts">
+      <h2>Контакты</h2>
+      <dl id="footer-contacts">
+        <dt>Телефон</dt><dd>+7 (000) 000-00-00</dd>
+        <dt>Почта</dt><dd>hello@example.com</dd>
+        <dt>Адрес</dt><dd>Адрес салона будет указан заказчиком</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/catalog.js"></script>
+</body>
+</html>

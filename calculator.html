@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор декора — Kyn Flowers</title>
+<meta name="description" content="Калькулятор ориентировочной стоимости флористического оформления мероприятия: тип события, количество столов, зона декора и класс цветов.">
+<meta name="theme-color" content="#1A3C34">
+<meta property="og:title" content="Калькулятор декора — Kyn Flowers">
+<meta property="og:description" content="Калькулятор ориентировочной стоимости флористического оформления мероприятия: тип события, количество столов, зона декора и класс цветов.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337"></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html" aria-current="page">Калькулятор</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap page">
+  <div class="back-row"><a class="back" href="index.html">На главную</a></div>
+  <header class="page-head">
+    <h1>Калькулятор декора</h1>
+    <p class="page-sub">Ориентировочная стоимость флористического оформления мероприятия. Заполните четыре поля.</p>
+  </header>
+  <div class="calc-grid">
+    <form id="calc-form" class="calc-form" novalidate>
+      <p class="form-summary" id="form-summary" role="alert" hidden></p>
+
+      <div class="field">
+        <label for="f-event">Тип мероприятия</label>
+        <select id="f-event" name="event" aria-describedby="err-event">
+          <option value="">Выберите из списка</option>
+        </select>
+        <p class="err" id="err-event" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f-tables">Количество столов</label>
+        <input id="f-tables" name="tables" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err-tables">
+        <p class="err" id="err-tables" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f-zone">Зона декора</label>
+        <select id="f-zone" name="zone" aria-describedby="err-zone">
+          <option value="">Выберите из списка</option>
+        </select>
+        <p class="err" id="err-zone" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f-cls">Класс цветов</label>
+        <select id="f-cls" name="cls" aria-describedby="err-cls">
+          <option value="">Выберите из списка</option>
+        </select>
+        <p class="err" id="err-cls" hidden></p>
+      </div>
+
+      <p class="form-btns">
+        <button type="submit" class="btn">Рассчитать</button>
+        <button type="reset" class="btn btn-ghost">Сбросить</button>
+      </p>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" aria-label="Результат расчёта"></section>
+  </div>
+
+  <section class="method" aria-labelledby="m-h">
+    <h2 id="m-h">Как считается</h2>
+    <p>Стоимость столов равна числу столов, умноженному на расценку за один стол. К ней добавляется стоимость выбранной зоны. Сумма умножается на коэффициент класса цветов и округляется до сотен рублей. Диапазон строится от итога минус 15 % до итога плюс 15 %: так учтены сезонные колебания цен на срезанные цветы.</p>
+  </section>
+</main>
+<footer class="foot" id="contacts">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="logo logo-foot"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337" loading="lazy"></p>
+      <p>Цветочный салон. Готовые букеты и оформление мероприятий.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+    </nav>
+    <div class="foot-contacts">
+      <h2>Контакты</h2>
+      <dl id="footer-contacts">
+        <dt>Телефон</dt><dd>+7 (000) 000-00-00</dd>
+        <dt>Почта</dt><dd>hello@example.com</dd>
+        <dt>Адрес</dt><dd>Адрес салона будет указан заказчиком</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/calc-model.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>

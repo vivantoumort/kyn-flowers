@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyn Flowers — цветочный салон: букеты и оформление мероприятий</title>
+<meta name="description" content="Kyn Flowers: каталог готовых букетов с ценами и калькулятор ориентировочной стоимости флористического декора для свадьбы, юбилея и корпоратива.">
+<meta name="theme-color" content="#1A3C34">
+<meta property="og:title" content="Kyn Flowers — цветочный салон: букеты и оформление мероприятий">
+<meta property="og:description" content="Kyn Flowers: каталог готовых букетов с ценами и калькулятор ориентировочной стоимости флористического декора для свадьбы, юбилея и корпоратива.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337"></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1 class="hero-logo"><img src="img/logo-dark.png" alt="kyn flowers" width="1536" height="337"></h1>
+      <p class="lead">Собираем букеты и оформляем мероприятия. Выберите готовый букет из каталога или прикиньте, сколько будет стоить декор для свадьбы, юбилея или корпоратива.</p>
+      <p class="hero-btns">
+        <a class="btn" href="catalog.html">Смотреть букеты</a>
+        <a class="btn btn-ghost" href="calculator.html">Рассчитать декор</a>
+      </p>
+    </div>
+    <figure class="hero-photo">
+      <a class="hero-main" href="product.html?id=nezhny-miks"><picture><source type="image/webp" srcset="img/mix-full.webp"><img src="img/mix-full.jpg" alt="Букет «Свободный нежный микс»: кремовые и розовые розы, белые хризантемы" width="840" height="1275"></picture></a>
+      <a class="hero-small" href="product.html?id=belye-rozy"><picture><source type="image/webp" srcset="img/white-detail.webp"><img src="img/white-detail.jpg" alt="Крупный план букета из белых роз" width="720" height="720" loading="lazy"></picture></a>
+    </figure>
+  </section>
+
+  <section class="picks-sec wrap" aria-labelledby="picks-h">
+    <div class="sec-head">
+      <h2 id="picks-h">Из каталога</h2>
+      <a class="more" href="catalog.html">Все букеты</a>
+    </div>
+    <div class="picks" id="home-picks"><noscript><p>Для показа букетов нужен включённый JavaScript. <a href="catalog.html">Открыть каталог</a>.</p></noscript></div>
+  </section>
+
+  <section class="perks" aria-labelledby="perks-h">
+    <div class="wrap perks-in">
+      <h2 id="perks-h">Что здесь удобно</h2>
+      <ol class="perks-list">
+        <li><span class="num">1</span><div><h3>Цена видна сразу</h3><p>У каждого букета в каталоге указаны цена и состав. Если цены нет, так и написано, и тогда её называет флорист.</p></div></li>
+        <li><span class="num">2</span><div><h3>Бюджет на декор можно прикинуть заранее</h3><p>Калькулятор считает по трём параметрам: сколько столов, какая зона, какой класс цветов. До разговора с флористом уже понятен порядок суммы.</p></div></li>
+        <li><span class="num">3</span><div><h3>Заказ без регистрации</h3><p>Нажимаете «Заказать», и сообщение с названием букета и ценой готово. Остаётся отправить его в Telegram, WhatsApp или на почту.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="calc-band wrap" aria-labelledby="cb-h">
+    <div class="cb-text">
+      <h2 id="cb-h">Сколько стоит оформить зал</h2>
+      <p>Пример: 20 гостевых столов, президиум, цветы класса «Стандарт». По модели калькулятора это около <b id="home-example">114&nbsp;800&nbsp;₽</b>, с диапазоном в 15 % в обе стороны.</p>
+    </div>
+    <p class="cb-link"><a class="btn" href="calculator.html">Посчитать свой вариант</a></p>
+  </section>
+</main>
+<footer class="foot" id="contacts">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="logo logo-foot"><img src="img/logo-light.png" alt="kyn flowers" width="1536" height="337" loading="lazy"></p>
+      <p>Цветочный салон. Готовые букеты и оформление мероприятий.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+    </nav>
+    <div class="foot-contacts">
+      <h2>Контакты</h2>
+      <dl id="footer-contacts">
+        <dt>Телефон</dt><dd>+7 (000) 000-00-00</dd>
+        <dt>Почта</dt><dd>hello@example.com</dd>
+        <dt>Адрес</dt><dd>Адрес салона будет указан заказчиком</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/calc-model.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
