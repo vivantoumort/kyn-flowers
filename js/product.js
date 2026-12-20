@@ -1,5 +1,5 @@
 (function () {
-  var K = window.KYN;
+  var K = window.KYN, A = K.account;
   var root = document.getElementById("product");
   if (!root) return;
 
@@ -48,8 +48,13 @@
         '<ul class="comp">' + b.composition.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>" +
         '<p class="wrap-line"><span>Упаковка</span> ' + b.wrap + "</p>" +
         '<p class="desc">' + b.text + "</p>" +
+        '<div class="buy-row">' +
+          '<button type="button" class="btn" id="cart-add">В корзину</button>' +
+          (A ? A.favButtonHtml(b.id, "fav-btn-lg") : "") +
+        "</div>" +
+        '<p class="added-note" id="cart-note" role="status" hidden>Букет добавлен в корзину. <a href="cart.html">Перейти к оформлению</a></p>' +
         '<div class="order">' +
-          '<button type="button" class="btn" id="order-btn" aria-expanded="false" aria-controls="order-box">Заказать</button>' +
+          '<button type="button" class="btn btn-ghost" id="order-btn" aria-expanded="false" aria-controls="order-box">Заказать</button>' +
           '<div class="order-box" id="order-box" hidden>' +
             '<p class="order-hint">Сообщение уже написано. Выберите, куда отправить:</p>' +
             '<p class="order-links">' + K.orderLinksHtml(links) + "</p>" +
@@ -77,6 +82,13 @@
     var open = box.hidden;
     box.hidden = !open;
     ob.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* кнопка «В корзину» */
+  document.getElementById("cart-add").addEventListener("click", function () {
+    if (!A) return;
+    A.addToCart(b.id, 1);
+    document.getElementById("cart-note").hidden = false;
   });
 
   /* другие букеты */

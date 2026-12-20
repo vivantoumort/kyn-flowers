@@ -1,5 +1,5 @@
 (function () {
-  var K = window.KYN;
+  var K = window.KYN, A = K.account;
   var list = document.getElementById("catalog-list");
   var sel = document.getElementById("sort");
   var count = document.getElementById("catalog-count");
@@ -34,7 +34,8 @@
         '<h2 class="card-name"><a href="' + href + '">' + b.name + "</a></h2>" +
         '<p class="card-price">' + (b.price ? K.money(b.price) : "цена по запросу") + "</p>" +
         '<p class="card-short">' + b.short + "</p>" +
-        '<a class="more" href="' + href + '">Подробнее</a></article>';
+        '<p class="card-actions"><a class="more" href="' + href + '">Подробнее</a>' +
+        (A ? A.favButtonHtml(b.id) : "") + "</p></article>";
     }).join("");
     if (count) count.textContent = word(items.length);
   }

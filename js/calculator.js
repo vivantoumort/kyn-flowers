@@ -80,8 +80,35 @@
         "<tr><th scope=\"row\">Класс «" + cls.name + "», коэффициент " + k2s(cls.k) + "</th><td>" + K.money(r.adjusted) + "</td></tr>" +
         "<tr class=\"sum\"><th scope=\"row\">Итого, округлено до " + C.roundStep + " ₽</th><td>" + K.money(r.total) + "</td></tr>" +
       "</tbody></table>" +
-      '<p class="res-send">Отправить этот расчёт салону: ' + K.orderLinksHtml(links) + "</p>";
+      '<p class="res-send">Отправить этот расчёт салону: ' + K.orderLinksHtml(links) + "</p>" +
+      (K.account ? '<div class="res-save"><button type="button" class="btn btn-ghost btn-small" id="save-request">Сохранить заявку в кабинет</button>' +
+        '<p class="added-note" id="save-note" role="status" hidden></p></div>' : "");
     out.classList.add("has-result");
+
+    var sb = document.getElementById("save-request");
+    if (sb) sb.addEventListener("click", function () {
+      var note = document.getElementById("save-note");
+      if (!K.account.isLoggedIn()) {
+        note.innerHTML = 'Чтобы заявка попала в историю, <a href="account.html">войдите в кабинет</a> и сохраните расчёт ещё раз.';
+        note.hidden = false;
+        return;
+      }
+      var res = K.account.placeOrder({
+        kind: "calc",
+        items: [{
+          id: "", qty: 1, price: r.total,
+          name: "Оформление мероприятия: " + ev.name.toLowerCase() + ", " + r.tables + " " + plural(r.tables) +
+            ", " + zone.name.toLowerCase() + ", класс «" + cls.name.toLowerCase() + "»"
+        }],
+        receive: "request",
+        address: "Заявка по расчёту калькулятора, от " + K.money(r.low) + " до " + K.money(r.high)
+      });
+      if (res.ok) {
+        note.innerHTML = "Заявка " + res.order.number + ' сохранена в <a href="account.html#orders">«Моих заказах»</a>.';
+        note.hidden = false;
+        sb.disabled = true;
+      }
+    });
   }
 
   function plural(n) {
